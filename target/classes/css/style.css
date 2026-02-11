@@ -1,0 +1,137 @@
+/* Global Color Palette - Enhanced for High Energy */
+.root {
+    /* Gradient "Pop" Colors */
+    -fx-primary-glow: linear-gradient(to bottom right, #6366F1, #A855F7);
+    -fx-secondary-glow: linear-gradient(to bottom right, #00D2FF, #3A7BD5);
+    -fx-neon-accent: linear-gradient(to right, #F472B6, #FB7185); /* Pinkish-Red */
+
+    /* Surface Colors */
+    -fx-bg-main: #F0F2F5;
+    -fx-glass: rgba(255, 255, 255, 0.85);
+    -fx-border-light: rgba(226, 232, 240, 0.8);
+
+    -fx-background-color: -fx-bg-main;
+    -fx-font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+/* Sidebar - Premium High-Contrast Look */
+.sidebar {
+    -fx-background-color: #0F172A; /* Darker sidebar makes the main area pop more */
+    -fx-padding: 40 15;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 30, 0, 0, 0);
+}
+
+.sidebar-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #94A3B8;
+    -fx-font-weight: bold;
+    -fx-padding: 14 25;
+    -fx-background-radius: 12;
+    -fx-cursor: hand;
+}
+
+.sidebar-button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.05);
+    -fx-text-fill: white;
+    -fx-translate-x: 8; /* Smooth slide out */
+}
+
+.sidebar-button:selected {
+    -fx-background-color: -fx-primary-glow;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, rgba(99, 102, 241, 0.6), 15, 0, 0, 0);
+}
+
+/* Card Styling - Ultra-Depth Floating Look */
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 28;
+    -fx-padding: 30;
+    /* Soft multilayer shadow for depth */
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.05), 30, 0, 0, 15);
+    -fx-border-color: -fx-border-light;
+    -fx-border-radius: 28;
+    -fx-border-width: 1;
+}
+
+.card:hover {
+    -fx-translate-y: -8; /* High float effect */
+    -fx-effect: dropshadow(gaussian, rgba(99, 102, 241, 0.15), 40, 0, 0, 20);
+    -fx-border-color: rgba(99, 102, 241, 0.3);
+}
+
+/* Chart Enhancements - Intuitive Coloring */
+.default-color0.chart-bar { -fx-bar-fill: #10B981; } /* Income - Green */
+.default-color1.chart-bar { -fx-bar-fill: #EF4444; } /* Expense - Red */
+
+.default-color0.chart-pie { -fx-pie-color: #6366F1; }
+.default-color1.chart-pie { -fx-pie-color: #A855F7; }
+.default-color2.chart-pie { -fx-pie-color: #EC4899; }
+.default-color3.chart-pie { -fx-pie-color: #10B981; }
+.default-color4.chart-pie { -fx-pie-color: #F59E0B; }
+
+/* Buttons - 3D Gradient & Neon Glow */
+.btn-primary {
+    -fx-background-color: -fx-primary-glow;
+    -fx-background-radius: 16;
+    -fx-text-fill: white;
+    -fx-font-weight: 900;
+    -fx-font-size: 14px;
+    -fx-padding: 12 30;
+    -fx-effect: dropshadow(gaussian, rgba(99, 102, 241, 0.4), 12, 0, 0, 6);
+}
+
+.btn-primary:hover {
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+    -fx-effect: dropshadow(gaussian, rgba(99, 102, 241, 0.6), 18, 0, 0, 8);
+}
+
+.btn-secondary {
+    -fx-background-color: -fx-neon-accent;
+    -fx-background-radius: 16;
+    -fx-text-fill: white;
+    -fx-font-weight: 800;
+    -fx-effect: dropshadow(gaussian, rgba(244, 114, 182, 0.3), 10, 0, 0, 5);
+}
+
+/* Modern Input Fields - Focus Animation */
+.text-field {
+    -fx-background-color: white;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 14;
+    -fx-font-size: 13px;
+}
+
+.text-field:focused {
+    -fx-border-color: #6366F1;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, rgba(99, 102, 241, 0.1), 10, 0, 0, 0);
+}
+
+/* Table View - Modern & Spacious */
+.table-view {
+    -fx-background-color: white;
+    -fx-background-radius: 24;
+    -fx-border-radius: 24;
+    -fx-padding: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.02), 15, 0, 0, 5);
+}
+
+.table-view .column-header-background {
+    -fx-background-color: transparent;
+    -fx-padding: 15;
+}
+
+.table-row-cell {
+    -fx-background-color: white;
+    -fx-background-insets: 4;
+    -fx-background-radius: 12;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #F8FAFC;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 5, 0, 0, 2);
+}

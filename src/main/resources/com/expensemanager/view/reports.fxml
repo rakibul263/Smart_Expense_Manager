@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.expensemanager.controller.ReportController"
+      style="-fx-background-color: -fx-bg-light;">
+
+    <VBox spacing="20" styleClass="card" maxWidth="400" alignment="CENTER">
+        <padding>
+            <Insets top="40" right="40" bottom="40" left="40"/>
+        </padding>
+
+        <VBox style="-fx-background-color: #E0E7FF; -fx-padding: 15; -fx-background-radius: 50;">
+            <FontIcon iconLiteral="fas-file-pdf" iconSize="32" iconColor="#4F46E5"/>
+        </VBox>
+
+        <VBox alignment="CENTER" spacing="5">
+            <Label text="Export Report" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+            <Label text="Download your transaction history as PDF" style="-fx-text-fill: -fx-text-secondary; -fx-text-alignment: CENTER;" wrapText="true"/>
+        </VBox>
+
+        <Button onAction="#handleMonthlyReport" styleClass="btn-primary" text="Download Monthly Report" maxWidth="Infinity">
+            <graphic><FontIcon iconLiteral="fas-calendar-alt" iconColor="white"/></graphic>
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Button>
+
+        <Button onAction="#handleYearlyReport" styleClass="btn-secondary" text="Download Yearly Report" maxWidth="Infinity" style="-fx-background-color: -fx-secondary-glow; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 14;">
+            <graphic><FontIcon iconLiteral="fas-calendar" iconColor="white"/></graphic>
+             <font>
+                <Font size="14.0" />
+            </font>
+        </Button>
+
+        <Label fx:id="statusLabel" textFill="GREEN" wrapText="true" textAlignment="CENTER"/>
+
+        <Button onAction="#handleBack" styleClass="btn-text" text="Back to Dashboard" />
+    </VBox>
+</VBox>

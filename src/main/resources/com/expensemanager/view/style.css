@@ -1,0 +1,122 @@
+/* Global Color Palette - Enhanced for Maximum Pop */
+* {
+    /* More vibrant, higher contrast gradients */
+    -fx-primary-gradient: linear-gradient(to bottom right, #4F46E5, #7C3AED);
+    -fx-accent-gradient: linear-gradient(to bottom right, #F472B6, #DB2777);
+
+    -fx-primary: #6366F1;
+    -fx-success: #059669;
+    -fx-danger: #E11D48;
+    -fx-warning: #F59E0B;
+    -fx-surface: #FFFFFF;
+    -fx-background: #F8FAFC;
+
+    -fx-text-base: #1E293B;
+    -fx-text-muted: #64748B;
+
+    /* Modern shadow tokens */
+    -fx-shadow-sm: dropshadow(three-pass-box, rgba(0,0,0,0.05), 5, 0, 0, 2);
+    -fx-shadow-md: dropshadow(three-pass-box, rgba(99, 102, 241, 0.2), 15, 0, 0, 8);
+}
+
+.root {
+    -fx-background-color: -fx-background;
+    -fx-font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+/* Sidebar - Deep & Modern */
+.sidebar {
+    -fx-background-color: #0F172A; /* Dark Navy Sidebar for contrast */
+    -fx-padding: 30 15;
+}
+
+.sidebar-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #94A3B8;
+    -fx-alignment: CENTER_LEFT;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 14 25;
+    -fx-background-radius: 12;
+    -fx-transition: 0.3s;
+}
+
+.sidebar-button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+    -fx-text-fill: white;
+}
+
+.sidebar-button:selected {
+    -fx-background-color: -fx-primary-gradient;
+    -fx-text-fill: white;
+    -fx-effect: -fx-shadow-md;
+}
+
+/* Card Styling - Floating Glass Effect */
+.card {
+    -fx-background-color: -fx-surface;
+    -fx-background-radius: 24;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.03), 20, 0, 0, 10);
+    -fx-padding: 30;
+    -fx-border-color: rgba(255,255,255,0.8); /* subtle inner border */
+    -fx-border-radius: 24;
+}
+
+.card:hover {
+    -fx-translate-y: -5; /* Smooth lift effect */
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 30, 0, 0, 15);
+}
+
+/* Primary Button - Glossy Neon */
+.btn-primary {
+    -fx-background-color: -fx-primary-gradient;
+    -fx-text-fill: white;
+    -fx-background-radius: 15;
+    -fx-padding: 14 28;
+    -fx-font-weight: 800;
+    -fx-effect: dropshadow(three-pass-box, rgba(79, 70, 229, 0.4), 12, 0, 0, 5);
+}
+
+.btn-primary:hover {
+    -fx-background-color: linear-gradient(to bottom right, #6366F1, #8B5CF6);
+    -fx-translate-y: -2;
+}
+
+/* Action Button - Vivid Emerald */
+.btn-action {
+    -fx-background-color: linear-gradient(to right, #10B981, #34D399);
+    -fx-text-fill: white;
+    -fx-background-radius: 10;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(three-pass-box, rgba(16, 185, 129, 0.3), 8, 0, 0, 3);
+}
+
+/* TableView - Ultra Clean */
+.table-view {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: white;
+    -fx-background-radius: 15 15 0 0;
+    -fx-padding: 0 0 10 0;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-text-muted;
+    -fx-border-color: transparent transparent #F1F5F9 transparent;
+}
+
+.table-row-cell {
+    -fx-background-color: white;
+    -fx-background-insets: 5;
+    -fx-background-radius: 10;
+    -fx-effect: -fx-shadow-sm;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #F8FAFC;
+    -fx-translate-x: 5; /* Subtle slide in on hover */
+}

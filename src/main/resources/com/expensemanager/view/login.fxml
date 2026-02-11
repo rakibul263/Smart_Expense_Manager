@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<?import javafx.scene.layout.HBox?>
+
+<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.expensemanager.controller.LoginController"
+      style="-fx-background-color: -fx-bg-light;">
+
+    <VBox spacing="20" styleClass="card" maxWidth="400" alignment="CENTER">
+        <padding>
+            <Insets top="40" right="40" bottom="40" left="40"/>
+        </padding>
+
+        <VBox alignment="CENTER" spacing="10">
+            <VBox style="-fx-background-color: #E0E7FF; -fx-padding: 15; -fx-background-radius: 50;">
+                <FontIcon iconLiteral="fas-wallet" iconSize="32" iconColor="#4F46E5"/>
+            </VBox>
+            <Label text="Welcome Back" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+            <Label text="Sign in to your account" style="-fx-text-fill: -fx-text-secondary;"/>
+        </VBox>
+
+        <VBox spacing="15" alignment="CENTER_LEFT" style="-fx-padding: 20 0 0 0;">
+            <VBox spacing="5">
+                <Label text="Email Address" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+                <TextField fx:id="emailField" promptText="name@example.com" />
+            </VBox>
+
+            <VBox spacing="5">
+                <HBox>
+                    <Label text="Password" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+                    <HBox HBox.hgrow="ALWAYS"/>
+                    <Button text="Forgot?" onAction="#goToForgotPassword" style="-fx-background-color: transparent; -fx-text-fill: #6366F1; -fx-font-size: 12px; -fx-cursor: hand; -fx-padding: 0;"/>
+                </HBox>
+                <PasswordField fx:id="passwordField" promptText="Enter your password" />
+            </VBox>
+        </VBox>
+
+        <Label fx:id="errorLabel" textFill="RED" wrapText="true" />
+
+        <Button defaultButton="true" maxWidth="Infinity" onAction="#handleLogin" styleClass="btn-primary" text="Sign In">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Button>
+
+       <HBox alignment="CENTER" spacing="5" style="-fx-padding: 10 0 0 0;">
+            <Label text="Don't have an account?" style="-fx-text-fill: -fx-text-secondary;"/>
+            <Button onAction="#goToRegister" styleClass="" text="Create account" />
+
+        </HBox>
+    </VBox>
+</VBox>
