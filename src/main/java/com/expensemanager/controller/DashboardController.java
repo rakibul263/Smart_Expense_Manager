@@ -24,6 +24,7 @@ import java.util.Map;
 public class DashboardController {
 
     @FXML private Label welcomeLabel;
+    @FXML private Label dashboardWelcomeLabel;
     @FXML private Label balanceLabel;
     @FXML private Label incomeLabel;
     @FXML private Label expenseLabel;
@@ -45,24 +46,48 @@ public class DashboardController {
     private User currentUser;
 
     public void initialize() {
-        transactionService = new TransactionService();
-        analyzerService = new FinanceAnalyzerService();
-        currentUser = AuthService.getCurrentUser();
+        try {
+            transactionService = new TransactionService();
+            analyzerService = new FinanceAnalyzerService();
+            currentUser = AuthService.getCurrentUser();
 
-        if (currentUser == null) {
-            try {
-                MainApp.setRoot("view/login");
-            } catch (IOException e) {
-                e.printStackTrace();
+            if (currentUser == null) {
+                System.err.println("DashboardController: Current user is null. Redirecting to login.");
+                // Use runLater to safely modify UI if called from background, though initialize is usually FX thread.
+                javafx.application.Platform.runLater(() -> {
+                    try {
+                        MainApp.setRoot("view/login");
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+                });
+                return;
             }
-            return;
+
+            if (welcomeLabel != null) {
+                welcomeLabel.setText(currentUser.getName());
+            }
+            if (dashboardWelcomeLabel != null) {
+                dashboardWelcomeLabel.setText("Welcome to Your Dashboard, " + currentUser.getName());
+                dashboardWelcomeLabel.setStyle("-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #22C55E;");
+            }
+
+            setupTable();
+            setupSorting();
+
+            try {
+                loadData();
+            } catch (Exception e) {
+                e.printStackTrace();
+                System.err.println("DashboardController: Error loading data.");
+                if (insightLabel != null) {
+                    insightLabel.setText("Error: " + e.getClass().getSimpleName() + " - " + e.getMessage());
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            System.err.println("DashboardController: Critical error in initialize.");
         }
-
-        welcomeLabel.setText("Welcome, " + currentUser.getName());
-
-        setupTable();
-        setupSorting();
-        loadData();
     }
 
     private void setupTable() {
@@ -77,7 +102,7 @@ public class DashboardController {
                 if (empty || amount == null) {
                     setText(null);
                 } else {
-                    setText(String.format("$%.2f", amount));
+                    setText(String.format("৳%.2f", amount));
                     // Optional: Color code rows? For now just format.
                 }
             }
@@ -156,14 +181,14 @@ public class DashboardController {
         double expense = transactionService.getTotalExpense(transactions);
         double balance = income - expense;
 
-        incomeLabel.setText(String.format("+$%.2f", income));
-        expenseLabel.setText(String.format("-$%.2f", expense));
+        incomeLabel.setText(String.format("+৳%.2f", income));
+        expenseLabel.setText(String.format("-৳%.2f", expense));
 
         if (balance >= 0) {
-            balanceLabel.setText(String.format("+$%.2f", balance));
+            balanceLabel.setText(String.format("+৳%.2f", balance));
             balanceLabel.setStyle("-fx-text-fill: -fx-success; -fx-font-size: 24px; -fx-font-weight: bold; -fx-padding: 10 0 0 0;");
         } else {
-            balanceLabel.setText(String.format("-$%.2f", Math.abs(balance)));
+            balanceLabel.setText(String.format("-৳%.2f", Math.abs(balance)));
             balanceLabel.setStyle("-fx-text-fill: -fx-danger; -fx-font-size: 24px; -fx-font-weight: bold; -fx-padding: 10 0 0 0;");
         }
 
@@ -180,26 +205,28 @@ public class DashboardController {
 
     private void loadCharts(List<Transaction> transactions) {
         // Pie Chart
-        Map<String, Double> expensesByCategory = transactionService.getExpenseByCategory(transactions);
-        ObservableList<PieChart.Data> pieData = FXCollections.observableArrayList();
-        expensesByCategory.forEach((category, amount) -> {
-            pieData.add(new PieChart.Data(category, amount));
-        });
-        expensePieChart.setData(pieData);
-        // Apply custom colors if needed, though CSS should handle defaults
-        // Logic to apply specific colors could be added here if CSS isn't enough
+        if (expensePieChart != null) {
+            Map<String, Double> expensesByCategory = transactionService.getExpenseByCategory(transactions);
+            ObservableList<PieChart.Data> pieData = FXCollections.observableArrayList();
+            expensesByCategory.forEach((category, amount) -> {
+                pieData.add(new PieChart.Data(category, amount));
+            });
+            expensePieChart.setData(pieData);
+        }
 
         // Bar Chart (Income vs Expense)
-        XYChart.Series<String, Number> incomeSeries = new XYChart.Series<>();
-        incomeSeries.setName("Income");
-        incomeSeries.getData().add(new XYChart.Data<>("Total", transactionService.getTotalIncome(transactions)));
+        if (expenseBarChart != null) {
+            XYChart.Series<String, Number> incomeSeries = new XYChart.Series<>();
+            incomeSeries.setName("Income");
+            incomeSeries.getData().add(new XYChart.Data<>("Total", transactionService.getTotalIncome(transactions)));
 
-        XYChart.Series<String, Number> expenseSeries = new XYChart.Series<>();
-        expenseSeries.setName("Expense");
-        expenseSeries.getData().add(new XYChart.Data<>("Total", transactionService.getTotalExpense(transactions)));
+            XYChart.Series<String, Number> expenseSeries = new XYChart.Series<>();
+            expenseSeries.setName("Expense");
+            expenseSeries.getData().add(new XYChart.Data<>("Total", transactionService.getTotalExpense(transactions)));
 
-        expenseBarChart.getData().clear();
-        expenseBarChart.getData().addAll(incomeSeries, expenseSeries);
+            expenseBarChart.getData().clear();
+            expenseBarChart.getData().addAll(incomeSeries, expenseSeries);
+        }
     }
 
     private void handleEditTransaction(Transaction transaction) {

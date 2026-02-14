@@ -73,7 +73,7 @@
                 <!-- Header -->
                 <HBox alignment="CENTER_LEFT">
                     <VBox>
-                        <Label text="Dashboard" style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
+                        <Label fx:id="dashboardWelcomeLabel" text="Dashboard" style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
                         <Label fx:id="insightLabel" text="Welcome back to your financial overview." styleClass="subtitle-label"/>
                     </VBox>
                     <HBox HBox.hgrow="ALWAYS"/>
@@ -92,7 +92,7 @@
                             </VBox>
                             <Label text="Total Balance" style="-fx-text-fill: -fx-text-secondary;"/>
                         </HBox>
-                        <Label fx:id="balanceLabel" text="\$12,450.00" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-padding: 10 0 0 0;"/>
+                        <Label fx:id="balanceLabel" text="৳12,450.00" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-padding: 10 0 0 0;"/>
                     </VBox>
 
                     <!-- Income -->
@@ -103,7 +103,7 @@
                             </VBox>
                             <Label text="Total Income" style="-fx-text-fill: -fx-text-secondary;"/>
                         </HBox>
-                        <Label fx:id="incomeLabel" text="+\$4,200.00" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-padding: 10 0 0 0; -fx-text-fill: -fx-success;"/>
+                        <Label fx:id="incomeLabel" text="+৳4,200.00" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-padding: 10 0 0 0; -fx-text-fill: -fx-success;"/>
                     </VBox>
 
                     <!-- Expense -->
@@ -114,7 +114,7 @@
                             </VBox>
                             <Label text="Total Expense" style="-fx-text-fill: -fx-text-secondary;"/>
                         </HBox>
-                        <Label fx:id="expenseLabel" text="-\$1,850.00" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-padding: 10 0 0 0; -fx-text-fill: -fx-danger;"/>
+                        <Label fx:id="expenseLabel" text="-৳1,850.00" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-padding: 10 0 0 0; -fx-text-fill: -fx-danger;"/>
                     </VBox>
                 </HBox>
 

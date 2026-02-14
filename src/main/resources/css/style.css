@@ -135,3 +135,8 @@
     -fx-background-color: #F8FAFC;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 5, 0, 0, 2);
 }
+
+.table-view .column-header .label {
+    -fx-text-fill: #22C55E;
+    -fx-font-weight: bold;
+}

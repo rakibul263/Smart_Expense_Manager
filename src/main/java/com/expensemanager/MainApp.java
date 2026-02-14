@@ -15,10 +15,16 @@ public class MainApp extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         primaryStage = stage;
-        DBConnection.initializeDatabase(); // Ensure DB is ready
+        try {
+            DBConnection.initializeDatabase(); // Ensure DB is ready
+            setRoot("view/login"); // Load login screen initially
+        } catch (Exception e) {
+            e.printStackTrace(); // Print full error to console
+            System.err.println("FATAL ERROR: Failed to initialize application.");
+        }
 
-        setRoot("view/login"); // Load login screen initially
         primaryStage.setTitle("Smart Expense Manager");
+        primaryStage.setMaximized(true); // Force full screen (maximized)
         primaryStage.show();
     }
 
@@ -26,11 +32,14 @@ public class MainApp extends Application {
         FXMLLoader fxmlLoader = new FXMLLoader(MainApp.class.getResource(fxml + ".fxml"));
         Parent root = fxmlLoader.load();
 
-        Scene scene = new Scene(root, 800, 600);
-        // Add CSS
-        scene.getStylesheets().add(MainApp.class.getResource("/css/style.css").toExternalForm());
-
-        primaryStage.setScene(scene);
+        Scene scene = primaryStage.getScene();
+        if (scene == null) {
+            scene = new Scene(root, 800, 600);
+            scene.getStylesheets().add(MainApp.class.getResource("/css/style.css").toExternalForm());
+            primaryStage.setScene(scene);
+        } else {
+            scene.setRoot(root);
+        }
     }
 
     public static void main(String[] args) {
